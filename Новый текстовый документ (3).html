@@ -1,0 +1,31 @@
+<link rel="stylesheet" type="text/css" href="style.css">
+<form id="contact">
+  <input name="name" placeholder="Ваше имя" required>
+  <input name="email" placeholder="Email" required>
+  <textarea name="message" placeholder="Сообщение" required></textarea>
+  <button type="submit">Отправить</button>
+</form>
+
+<script>
+document.getElementById('contact').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  const text =
+    `📩 Новое сообщение:\n` +
+    `Имя: ${data.name}\n` +
+    `Email: ${data.email}\n` +
+    `Сообщение: ${data.message}`;
+
+  await fetch(`https://api.telegram.org/bot8536010430:AAERp5CMru9XCTgJOowT_5lUEw46lkqAoLY/sendMessage`, {
+    method: 'POST',
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      chat_id: "Y737755302",
+      text
+    })
+  });
+
+  alert("Сообщение отправлено!");
+});
+</script>
